@@ -1,6 +1,6 @@
 /* Admin extensions (v1.5.0): unified inbox, all-text editor, fixed-text overrides,
    email notification settings, draft/publish/history, confirmation dialogs. */
-import {listRows, updateRow, deleteRow, listVersions, getVersion, loadEmailSettings, saveEmailSettings, sendTestEmail} from './backend.js';
+import {listRows, updateRow, deleteRow, listVersions, getVersion, loadEmailSettings, saveEmailSettings, sendTestEmail} from './backend.js?v=20261212';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = (s, r = document) => r.querySelector(s);

@@ -1,6 +1,6 @@
 {
   "name": "hossain-ali-professional-website",
-  "version": "1.5.0",
+  "version": "2.6.0",
   "private": true,
   "description": "Editable professional website for Hossain Ali with a full admin panel: draft and publish, version history, inbox, all-text editor and optional email notifications.",
   "scripts": {
