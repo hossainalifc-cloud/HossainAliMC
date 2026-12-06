@@ -93,7 +93,18 @@ export async function getVersion(id) {
 export async function saveSiteContent(content) { return publishSite(content, 'Direct save'); }
 
 /* ---------- media ---------- */
+async function shrinkImage(file) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size < 250 * 1024) return file;
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/webp', .85));
+    return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', {type:blob.type}) : file;
+  } catch { return file; }
+}
 export async function uploadMedia(file, folder='uploads') {
+  file = await shrinkImage(file);
   const supabase = await getSupabase();
   if (!supabase) {
     if (file.size > 600 * 1024) throw new Error('Local preview mode keeps images inside this browser, so files must be under 600 KB. Connect Supabase for normal uploads.');
